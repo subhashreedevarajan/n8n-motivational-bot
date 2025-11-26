@@ -1,0 +1,98 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3341eb06-92d6-4e4a-ad21-64fa86e3b14f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://zenquotes.io/api/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "a27abcee-1f81-443e-a00e-d9bf8f242257",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fromEmail": "subhashreeeds@gmail.com",
+        "toEmail": "subhashreedev27@gmail.com",
+        "subject": "gods words",
+        "html": "={{ $json.q }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "0e164b4d-b7d9-473c-8e40-50c93622dd8d",
+      "name": "Send email",
+      "webhookId": "2cb32cf0-9006-4fdf-8664-18fa78ad8e78",
+      "credentials": {
+        "smtp": {
+          "id": "Dtg8JI6xpGRQLDI8",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6c97e4dd-35c7-4c50-8728-9a92a8b7301f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2bbbbf454e78f151559028c311ec5957c921fd8372d4f6793432d8a8c9b1db0f"
+  },
+  "id": "rJxirfZcZ53hijZ7",
+  "tags": []
+}
